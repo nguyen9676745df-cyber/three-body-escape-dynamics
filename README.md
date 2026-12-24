@@ -1,9 +1,28 @@
 # 三体逃逸后，两段距离会一直增加吗？
-**数学审读样例 v0.1 · 2026-12-24 · 供独立复核，尚未经外部同行评审**
+**数学审读样例 v0.2 · 2026-12-24 · 供独立复核，尚未经外部同行评审**
 
-[English review note and derivation](review-en.md) · [中文推导，第 2–4 节](proof-zh.md) · [区间数据](bounds.json) · [数值事件表](events.csv)
+[English · long delay](delay-en.md) · [English · two-case comparison](review-en.md) · [中文一般判据](proof-zh.md) · [前一版 v0.1](https://github.com/nguyen9676745df-cyber/three-body-escape-dynamics/tree/b9c4368ec27c5e810baa614b3b1a93ad7148ac1a)
 
 一颗星正在远离一对双星的质心。双星中的某个成员转到合适的位置时，仍可能沿视线追近它。我们想请读者检查，能否仅凭某一时刻带误差的位置和速度，判断以后还会不会出现这种短暂的追近。
+
+## G 算例 · 超过 8.56 亿圈后才第一次追近
+
+在一组专门构造的等质量初态里，双星先公转超过 **856,000,000 圈**，逃逸星到两颗成员的距离才先后出现首次缩短。对成员 B 的等待时间超过成员 A 的 **1022 倍**。两段距离最终仍都趋于无穷。初始外距为一亿个初始双星间距（取中心值），八个位置与速度分量各允许独立偏差 ±10⁻¹⁶。这是一个具体例子，不能用来估计这种现象在自然界出现的频率。
+
+关键是把一整圈里最小的距离变化率夹住。逃逸星还在减速，有限距离下的速度修正约为 3/R。它要降到约 10⁻⁹ 或 10⁻¹² 的追赶优势以下，才可能发生第一次缩短。两个时间界由不等式给出，无须逐圈积分。
+
+[中文推导与复核问题](delay-zh.md) · [精确初值与原始输出](challenge.json) · [本地事前记录](加试预测.md)
+
+在解压目录里执行以下两条命令，只需 Python 3 标准库。第一条重算并对照保存值，第二条从初值另做有理数估计。两者共享数学前提，尚需独立审读。
+
+```text
+python -B -S challenge.py
+python -B -S audit_delay.py
+```
+
+## 短时间对照 · 两个初速度只差 0.02 的算例
+
+以下图表只属于短时间对照，两组初始外距均为 100。见[区间数据](bounds.json)和[数值事件表](events.csv)。
 
 ![两组算例中星 B 的距离变化率局部极小值](minima.svg)
 
@@ -37,10 +56,10 @@ python -B sample.py
 一、对未来扰动的估计能否覆盖整个初态误差范围，特别是第 4.2 节的速度方向估计和第 4.3 节的全时下界？  
 二、若已有定理能从有限时刻分别判断两段距离的行为，敬请提供文献、定理号或能否定本判断的初态。
 
-本项目由人类组织者提出目标与组织审读。科研 AI 负责原始推导、代码和计算，另一 AI 负责选取对照、整理讲解和重新运行。尚未独立确立优先权。
+本项目由人类组织者提出目标、追问误差与证明依据并组织审读。科研 AI 负责原始推导、代码和计算，另一 AI 负责选取对照、整理讲解、编写 G 的第二套算术检查并重新运行。尚未独立确立优先权。
 
 ---
 
 ### English quick start
 
-Read [the two-case derivation](review-en.md). After extraction, run the first command above with the Python standard library to check the four interval classifications against bounds.json. The optional second command uses NumPy and SciPy to reproduce events.csv for the central states. The plot shows local minima of member B’s distance rate. The two boxes differ only in the initial outward speed. No external review or priority claim is implied.
+For [case G](delay-en.md), run `python -B -S challenge.py` and `python -B -S audit_delay.py` to check the waiting-time bounds. The binary completes over 856 million revolutions before either individual distance first decreases. For [the two earlier cases](review-en.md), run `python -B -S check_pair.py` to check the four classifications. The optional `sample.py` uses NumPy and SciPy to reproduce events.csv for those two central states. The plot shows local minima of member B’s distance rate in that comparison only. No external review or priority claim is implied.
